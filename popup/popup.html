@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Package Tracker</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">📦</span>
+        <span class="brand-name">Package Tracker</span>
+      </div>
+    </header>
+
+    <div id="banner" class="banner hidden"></div>
+    <div id="detected" class="detected hidden"></div>
+
+    <form id="add-form" class="add-form">
+      <input
+        id="add-input"
+        class="add-input"
+        type="text"
+        placeholder="Paste a tracking number…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="submit" class="add-btn" id="add-btn">Add</button>
+    </form>
+    <div id="add-hint" class="add-hint"></div>
+
+    <main id="list" class="list"></main>
+
+    <template id="card-tpl">
+      <article class="card">
+        <div class="card-top">
+          <select class="carrier-select" title="Courier"></select>
+          <button class="icon-btn small card-remove" title="Remove" aria-label="Remove">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+        <button class="number" title="Copy tracking number"></button>
+        <input class="note" type="text" placeholder="Add a note (e.g. “Nike shoes”)" maxlength="80" />
+        <div class="meta"></div>
+        <div class="card-actions">
+          <a class="track-btn" target="_blank" rel="noopener">Track on courier site ↗</a>
+          <button class="link-btn archive"></button>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
